@@ -20,7 +20,7 @@ bundle for x86_64 or arm64, checks both against the release's `SHA256SUMS`,
 and runs `layerfs --version` before switching builds. It links
 `~/.local/bin/layerfs` to `~/.local/share/layerfs/current/bin/layerfs`. Apply
 the printed shell settings, then [check the install](#5-check-the-install).
-Both [agent skills](#6-add-the-agent-skills) are in `current/skills/`.
+The release's [agent skills](#6-add-the-agent-skills) are in `current/skills/`. The v2.0.1 archive contains `develop-in-layerfs` and `contribute-to-layerfs`; builds from main also package `maintain-layerfs`.
 
 To pass options, replace `| sh` with `| sh -s -- --no-bundle`, for example.
 
@@ -296,6 +296,15 @@ Three skills teach a coding agent to use LayerFS. Each is a folder in the clone:
 | [`maintain-layerfs`](../../skills/maintain-layerfs/SKILL.md) | reviewing or landing a pull request on a LayerFS repository; it needs the other two |
 
 ### Add them
+
+If you installed a release without cloning this repository and only want to use LayerFS in another project, copy its development skill from the installed release into your project. For example, with the default install prefix:
+
+```bash
+mkdir -p .agents/skills
+cp -R "$HOME/.local/share/layerfs/current/skills/develop-in-layerfs" .agents/skills/
+```
+
+For Claude Code use `.claude/skills/` instead. If you used `--prefix DIR`, replace the default prefix with that directory. To contribute to LayerFS using the current contribution rules, use a current clone and install all three matching skills with the examples below rather than mixing older release skills with the current ones.
 
 Copy each folder where your agent looks for skills. From your project's folder:
 
